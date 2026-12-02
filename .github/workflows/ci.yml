@@ -1,4 +1,4 @@
-name: CI and deploy
+name: CI
 on:
   push:
   pull_request:
@@ -17,13 +17,16 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run build
+      # Optional deploy: runs only when the repo variable DEPLOY_PAGES is "true"
+      # (Settings → Secrets and variables → Actions → Variables), after turning on
+      # Settings → Pages → Source: GitHub Actions. Without it, CI just tests and builds.
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_PAGES == 'true'
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_PAGES == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:

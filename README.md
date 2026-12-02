@@ -4,7 +4,7 @@ A polished, fully client-side Kanban board built with **React 18**, **strict Typ
 
 ![React](https://img.shields.io/badge/React-18-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6) ![Vite](https://img.shields.io/badge/Vite-5-646CFF) ![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18)
 
-**Live demo:** `https://<your-username>.github.io/taskflow-kanban/` (deployed automatically by GitHub Actions)
+**Live demo:** https://abiableskit.github.io/taskflow-kanban/
 
 ## Features
 - **Drag and drop** cards between columns and within a column (HTML5 drag-and-drop API)
@@ -45,10 +45,10 @@ npm test           # Vitest + React Testing Library
 npm run build      # strict type-check and production build in dist/
 ```
 
-## Deploying to GitHub Pages
-1. Push to a public GitHub repo with `main` as the default branch.
-2. In the repo, go to **Settings → Pages → Source** and choose **GitHub Actions**.
-3. The workflow in `.github/workflows/ci.yml` tests, builds and deploys on every push to `main`.
+## Deploying
+CI tests and builds every push. The live demo is hosted on my portfolio site: `npm run build`, then copy `dist/` into the `taskflow-kanban/` folder of [abiableskit.github.io](https://github.com/abiableskit/abiableskit.github.io). The build uses relative paths, so it runs from any folder.
+
+To deploy from this repo instead, turn on **Settings → Pages → Source: GitHub Actions** and add the Actions variable `DEPLOY_PAGES` = `true`. The workflow's deploy job then runs on every push to `main`.
 
 ## Tests
 - **Reducer**: every action, including edge cases (moving within a column, edges of a column, unknown ids, immutability)
