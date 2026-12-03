@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci   # exact versions from package-lock.json
       - run: npm test
       - run: npm run build
       # Optional deploy: runs only when the repo variable DEPLOY_PAGES is "true"
