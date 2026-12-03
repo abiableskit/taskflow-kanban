@@ -1,7 +1,9 @@
 import { COLUMN_IDS, PRIORITIES, type BoardState, type Card } from "../types";
 
+// The v1 in the key means that if I change the data shape later, old saves won't be misread.
 export const STORAGE_KEY = "taskflow:board:v1";
 
+// TypeScript types disappear when the app runs, so data from storage or a file has to be checked by real code.
 function isCard(value: unknown): value is Card {
   if (typeof value !== "object" || value === null) return false;
   const c = value as Record<string, unknown>;
@@ -28,6 +30,7 @@ export function parseBoard(raw: unknown): BoardState | null {
   const colMap = columns as Record<string, unknown>;
   if (!Object.entries(cardMap).every(([id, c]) => isCard(c) && c.id === id)) return null;
 
+  // Every id in a column must be a real card and appear only once; otherwise I reject the whole board.
   const seen = new Set<string>();
   for (const col of COLUMN_IDS) {
     const list = colMap[col];

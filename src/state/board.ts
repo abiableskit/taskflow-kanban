@@ -1,5 +1,6 @@
 import { COLUMN_IDS, type BoardState, type Card, type CardFields, type ColumnId } from "../types";
 
+// Every change the app can make, listed in one place.
 export type Action =
   | { type: "add"; fields: CardFields; column: ColumnId }
   | { type: "update"; id: string; changes: Partial<CardFields> }
@@ -26,6 +27,8 @@ export function findColumn(state: BoardState, id: string): ColumnId | undefined 
   return COLUMN_IDS.find((c) => state.columns[c].includes(id));
 }
 
+// Every change to the board goes through this one function. It never edits the old board; it returns a new one.
+// That makes it easy to test and lets React see exactly what changed.
 export function boardReducer(state: BoardState, action: Action): BoardState {
   switch (action.type) {
     case "add": {
@@ -54,6 +57,7 @@ export function boardReducer(state: BoardState, action: Action): BoardState {
     }
 
     case "restore": {
+      // Put the card back at its old position (or at the end if the column has since got shorter).
       const list = [...state.columns[action.column]];
       list.splice(Math.min(action.index, list.length), 0, action.card.id);
       return {
@@ -67,6 +71,7 @@ export function boardReducer(state: BoardState, action: Action): BoardState {
       if (!from || action.beforeId === action.id) return state;
       const columns = { ...state.columns, [from]: state.columns[from].filter((x) => x !== action.id) };
       const target = [...columns[action.to]];
+      // Cards are stored once by id; columns only hold ids. So moving a card just moves its id between lists.
       const at = action.beforeId ? target.indexOf(action.beforeId) : -1;
       target.splice(at === -1 ? target.length : at, 0, action.id);
       columns[action.to] = target;

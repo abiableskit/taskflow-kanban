@@ -59,6 +59,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, [lastDeleted, notice, clearUndo]);
 
+  // Search and the priority filter only change what's shown; they never change the saved board.
   const visible = useMemo(
     () =>
       Object.fromEntries(
@@ -72,6 +73,7 @@ export default function App() {
 
   const columnTitle = (id: ColumnId) => COLUMNS.find((c) => c.id === id)!.title;
 
+  // After every move I set an announcement; a hidden aria-live region reads it out to screen-reader users.
   const drop = (to: ColumnId, beforeId?: string) => {
     if (!draggingId) return;
     dispatch({ type: "move", id: draggingId, to, beforeId });
@@ -79,6 +81,7 @@ export default function App() {
     setDraggingId(null);
   };
 
+  // Keyboard moves (Alt + arrows), so people who can't use a mouse can do everything drag-and-drop does.
   const keyMove = (id: string, key: "left" | "right" | "up" | "down") => {
     const column = findColumn(board, id);
     if (!column) return;
