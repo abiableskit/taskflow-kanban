@@ -1,5 +1,6 @@
 import { type ChangeEvent, useRef } from "react";
 import { PRIORITIES } from "../types";
+import { Icon } from "./Icon";
 
 interface Props {
   query: string;
@@ -33,11 +34,11 @@ export function Toolbar(p: Props) {
           </option>
         ))}
       </select>
-      <button className="secondary" onClick={p.onExport}>
-        Export
+      <button className="secondary with-icon" onClick={p.onExport}>
+        <Icon name="download" size={16} /> Export
       </button>
-      <button className="secondary" onClick={() => fileRef.current?.click()}>
-        Import
+      <button className="secondary with-icon" onClick={() => fileRef.current?.click()}>
+        <Icon name="upload" size={16} /> Import
       </button>
       <input
         ref={fileRef}
@@ -56,9 +57,11 @@ export function Toolbar(p: Props) {
         onClick={p.onToggleTheme}
         aria-label={`Switch to ${p.theme === "dark" ? "light" : "dark"} mode`}
       >
-        {p.theme === "dark" ? "☀️" : "🌙"}
+        <Icon name={p.theme === "dark" ? "sun" : "moon"} size={18} />
       </button>
-      <button onClick={p.onNew}>+ New task</button>
+      <button className="with-icon" onClick={p.onNew}>
+        <Icon name="plus" size={16} /> New task
+      </button>
     </div>
   );
 }

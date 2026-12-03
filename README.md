@@ -1,4 +1,4 @@
-# ✅ Taskflow: an accessible Kanban board in React and TypeScript
+# Taskflow: an accessible Kanban board in React and TypeScript
 
 A polished, fully client-side Kanban board built with **React 18**, **strict TypeScript** and **Vite**. It has no backend and no UI libraries: drag and drop, the modal dialog, the theming and persistence are all written from scratch, with a test suite in **Vitest** and **React Testing Library**.
 

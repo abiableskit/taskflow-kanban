@@ -118,3 +118,11 @@ kbd { font-family: inherit; font-size: 0.75rem; border: 1px solid var(--border);
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Icons */
+.svg-icon { display: inline-block; flex-shrink: 0; vertical-align: -0.2em; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+  background: var(--primary); color: #fff; }
+button.with-icon { display: inline-flex; align-items: center; gap: 6px; }
+button.icon { display: inline-flex; align-items: center; justify-content: center; }

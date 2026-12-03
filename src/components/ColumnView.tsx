@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Icon } from "./Icon";
 import type { Card, ColumnId } from "../types";
 import { CardView } from "./CardView";
 
@@ -47,7 +48,7 @@ export function ColumnView(p: Props) {
           </span>
         </h2>
         <button className="icon" onClick={() => p.onAdd(p.id)} aria-label={`Add task to ${p.title}`}>
-          +
+          <Icon name="plus" size={16} />
         </button>
       </header>
 

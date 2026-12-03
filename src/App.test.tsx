@@ -80,7 +80,7 @@ it("deletes a task and undoes it", async () => {
 it("persists the board across reloads", async () => {
   const user = userEvent.setup();
   const { unmount } = render(<App />);
-  await user.click(screen.getByRole("button", { name: "+ New task" }));
+  await user.click(screen.getByRole("button", { name: "New task" }));
   await user.type(screen.getByLabelText("Title"), "Remember me");
   await user.click(screen.getByRole("button", { name: "Create task" }));
   unmount();

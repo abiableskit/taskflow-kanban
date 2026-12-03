@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CardDialog } from "./components/CardDialog";
+import { Icon } from "./components/Icon";
 import { ColumnView } from "./components/ColumnView";
 import { Toolbar } from "./components/Toolbar";
 import { adjacentColumn, findColumn, matches } from "./state/board";
@@ -125,7 +126,10 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <div>
-          <h1>✅ Taskflow</h1>
+          <h1 className="brand">
+            <span className="brand-mark"><Icon name="kanban" size={20} /></span>
+            Taskflow
+          </h1>
           <p className="muted">
             {done} of {total} tasks done
           </p>
